@@ -45,11 +45,14 @@ message SampleBatch {
   repeated Sample samples = 5;
 }
 
-// Sample is a single (variable, timestamp, value) reading.
+// Sample is a single (point, timestamp, value) reading.
 message Sample {
-  // Variable identifier scoped within the datasource
-  // (e.g. "holding_register/42" or "device_03/voltage_l1").
-  string variable_id = 1;
+  // Source point identifier, scoped within the datasource
+  // (e.g. "holding_register/42" or "device_03/voltage_l1"). The agent's local
+  // id for what it read; the gateway resolves it to a series at ingest
+  // (ADR 35 §6). Field number 1 unchanged → wire-compatible with older agents
+  // that still serialize this as `variable_id`.
+  string point_id = 1;
 
   // Sample timestamp (milliseconds since epoch). The time the value was
   // read from the source, not the time the batch was sent.
